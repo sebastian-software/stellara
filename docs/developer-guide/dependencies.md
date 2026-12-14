@@ -4,14 +4,14 @@ Audit-Trail für ausgewählte Runtime-Dependencies mit Sicherheits- oder Mainten
 
 ---
 
-## MCP TypeScript SDK v2 (`@modelcontextprotocol/*@2.0.0`)
+## MCP TypeScript SDK v2 (`@modelcontextprotocol/server@2.5.0`, `@modelcontextprotocol/node@2.1.2`)
 
 - **Runtime-Pakete:** [`@modelcontextprotocol/server`](https://www.npmjs.com/package/@modelcontextprotocol/server), [`@modelcontextprotocol/node`](https://www.npmjs.com/package/@modelcontextprotocol/node)
 - **Test-Paket:** [`@modelcontextprotocol/client`](https://www.npmjs.com/package/@modelcontextprotocol/client) als Dev-Dependency
 - **Quell-Repository:** [`modelcontextprotocol/typescript-sdk`](https://github.com/modelcontextprotocol/typescript-sdk)
 - **Maintainer laut Paketmetadaten:** Anthropic, PBC
 - **Lizenz:** MIT
-- **Geprüfter Stand:** 2.0.0 am 25. August 2026; alle drei Pakete sind exakt auf dieselbe Version gepinnt
+- **Geprüfter Stand:** `server` und `client` 2.5.0, `node` 2.1.2 am 14. Dezember 2026; alle drei Pakete sind exakt gepinnt. Der Node-Adapter erscheint seltener und deklariert `@modelcontextprotocol/server` als Peer-Dependency (`^2.4.0`), deshalb weicht seine Versionsnummer ab
 - **Einsatz:** Moderner MCP-`2026-07-28`-Serverrand, Node-/Fastify-Bridge und hermetischer offizieller Clienttest
 
 ### Bedrohungsmodell
@@ -36,7 +36,8 @@ Fastify-Hijacking, Body-Übergabe, Handler-Shutdown und das Ausbleiben von
 Negotiation des modernen Pfads und die noch zugesagte Legacy-Kompatibilität
 gegen denselben lokalen Server. Die drei Pakete werden gemeinsam aktualisiert,
 weil voneinander abweichende SDK-Versionen Wire- und Typverträge auseinander
-ziehen können. Bei Renovate-Updates sind mindestens die modernen MCP-Tests,
+ziehen können; `server` und `client` bleiben auf derselben Version, `node`
+auf dem neuesten Release, dessen Peer-Range diese Version abdeckt. Bei Renovate-Updates sind mindestens die modernen MCP-Tests,
 der SDK-Clienttest und das vollständige Quality Gate auszuführen.
 
 ---

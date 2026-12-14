@@ -15,10 +15,9 @@ describe("OAuthStorage", () => {
 
   it("creates all five OAuth tables on construction", () => {
     const rows = storage.db
-      .prepare<
-        unknown[],
-        { name: string }
-      >("SELECT name FROM sqlite_master WHERE type = 'table' AND name LIKE 'oauth_%' ORDER BY name")
+      .prepare<unknown[], { name: string }>(
+        "SELECT name FROM sqlite_master WHERE type = 'table' AND name LIKE 'oauth_%' ORDER BY name",
+      )
       .all();
     const names = rows.map((row) => row.name);
     expect(names).toStrictEqual([
@@ -198,10 +197,9 @@ describe("OAuthStorage", () => {
     const fresh = new OAuthStorage({ path: ":memory:", ttlSweepIntervalMs: 0 });
     try {
       const metaRows = fresh.db
-        .prepare<
-          unknown[],
-          { n: number }
-        >("SELECT COUNT(*) AS n FROM oauth_meta WHERE key = 'schema_version'")
+        .prepare<unknown[], { n: number }>(
+          "SELECT COUNT(*) AS n FROM oauth_meta WHERE key = 'schema_version'",
+        )
         .get();
       expect(metaRows?.n).toBe(1);
     } finally {

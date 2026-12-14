@@ -352,10 +352,9 @@ export class OAuthStorage {
   /** Returns the active (not retired) keys, newest first. */
   public listActiveKeys(): OAuthKeyRow[] {
     return this.db
-      .prepare<
-        unknown[],
-        OAuthKeyRow
-      >("SELECT * FROM oauth_keys WHERE retired_at IS NULL ORDER BY created_at DESC")
+      .prepare<unknown[], OAuthKeyRow>(
+        "SELECT * FROM oauth_keys WHERE retired_at IS NULL ORDER BY created_at DESC",
+      )
       .all();
   }
 

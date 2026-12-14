@@ -22,8 +22,7 @@ const EXA_API_BASE_URL = "https://api.exa.ai";
 const PROBE_CACHE_TTL_MS = 30_000;
 
 type ProbeCacheEntry =
-  | { kind: "error"; error: unknown; expiresAt: number }
-  | { kind: "ok"; expiresAt: number };
+  { kind: "error"; error: unknown; expiresAt: number } | { kind: "ok"; expiresAt: number };
 
 /** Options accepted by {@link ExaClient.search}. */
 export type ExaSearchOptions = {
